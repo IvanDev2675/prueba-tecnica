@@ -1,0 +1,42 @@
+name: CI Desafío B
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Desafio-B/**"
+      - ".github/workflows/ci-desafio-b.yml"
+  pull_request:
+    paths:
+      - "Desafio-B/**"
+      - ".github/workflows/ci-desafio-b.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Pruebas del portal (unitarias, integración y frontend)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Desafio-B/backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Ejecutar ./mvnw verify
+        run: |
+          chmod +x mvnw
+          ./mvnw -B verify -DnpmInstalar=ci
+      - name: Publicar reportes de pruebas
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reportes-pruebas
+          path: |
+            Desafio-B/backend/target/surefire-reports
+            Desafio-B/backend/target/failsafe-reports

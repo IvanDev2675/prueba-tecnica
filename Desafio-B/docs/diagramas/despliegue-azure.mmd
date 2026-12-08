@@ -1,0 +1,33 @@
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart LR
+  U@{ icon: "mdi:account-group", form: "square", label: "Ciudadanos y<br/>funcionarios", pos: "b", h: 48 }
+  PP@{ icon: "mdi:credit-card-outline", form: "square", label: "Pasarela de pagos", pos: "b", h: 48 }
+
+  subgraph AZ[Azure · referencia para producción]
+    direction LR
+    FD@{ icon: "logos:microsoft-azure", form: "square", label: "Front Door + WAF<br/>HTTPS", pos: "b", h: 48 }
+    subgraph VN[Red virtual privada]
+      direction TB
+      CA@{ icon: "logos:docker-icon", form: "square", label: "Container Apps<br/>portal (SPA + API)", pos: "b", h: 48 }
+      PG@{ icon: "logos:postgresql", form: "square", label: "PostgreSQL Flexible Server<br/>respaldos y PITR", pos: "b", h: 48 }
+      BL@{ icon: "mdi:folder-lock", form: "square", label: "Blob Storage<br/>anexos privados", pos: "b", h: 48 }
+    end
+    KV@{ icon: "mdi:shield-key", form: "square", label: "Key Vault<br/>secretos", pos: "b", h: 48 }
+    AI@{ icon: "mdi:chart-line", form: "square", label: "Application Insights<br/>logs y alertas", pos: "b", h: 48 }
+  end
+
+  subgraph CI[Integración continua]
+    direction TB
+    GH@{ icon: "logos:github-actions", form: "square", label: "Pipeline<br/>./mvnw verify", pos: "b", h: 48 }
+    CR@{ icon: "logos:docker-icon", form: "square", label: "Container Registry<br/>imagen versionada", pos: "b", h: 48 }
+    GH --> CR
+  end
+
+  U --> FD
+  PP --> FD
+  FD --> CA
+  CA --> PG
+  CA --> BL
+  CA --> KV
+  CA --> AI
+  CR --> CA

@@ -1,0 +1,14 @@
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart LR
+  E@{ icon: "mdi:file-document-outline", form: "square", label: "Enunciado y<br/>decisiones de negocio", pos: "b", h: 44 }
+  K@{ icon: "mdi:clipboard-text", form: "square", label: "Spec Kit<br/>constitución · spec · plan · tasks", pos: "b", h: 44 }
+  N@{ icon: "mdi:account-check", form: "square", label: "Aprobación<br/>negocio + líder", pos: "b", h: 44 }
+  T@{ icon: "mdi:test-tube", form: "square", label: "Pruebas desde<br/>criterios de aceptación", pos: "b", h: 44 }
+  G@{ icon: "mdi:robot", form: "square", label: "Agente de código<br/>Copilot · AGENTS.md", pos: "b", h: 44 }
+  V@{ icon: "logos:github-actions", form: "square", label: "./mvnw verify<br/>local y CI", pos: "b", h: 44 }
+  R@{ icon: "mdi:source-pull", form: "square", label: "Pull request<br/>revisión humana", pos: "b", h: 44 }
+  M@{ icon: "mdi:check-decagram", form: "square", label: "Integrado", pos: "b", h: 44 }
+
+  E --> K --> N --> T --> G --> V
+  V -- "verde" --> R --> M
+  V -- "rojo: la prueba atrapa el error" --> G

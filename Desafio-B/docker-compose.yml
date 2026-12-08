@@ -1,0 +1,39 @@
+# Demo local: PostgreSQL 17 + portal. Los valores por defecto son SOLO para la demo local;
+# en Azure los secretos vienen de Key Vault (ver docs/OPERACION.md).
+name: portal-tramites-mosquera
+
+services:
+  db:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: tramites
+      POSTGRES_USER: tramites
+      POSTGRES_PASSWORD: ${PORTAL_DB_CONTRASENA:-tramites-demo-local}
+    volumes:
+      - datos-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tramites -d tramites"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORTAL_DB_URL: jdbc:postgresql://db:5432/tramites
+      PORTAL_DB_USUARIO: tramites
+      PORTAL_DB_CONTRASENA: ${PORTAL_DB_CONTRASENA:-tramites-demo-local}
+      PORTAL_PASARELA_SECRETO: ${PORTAL_PASARELA_SECRETO:-secreto-demo-solo-local}
+      PORTAL_URL_WEBHOOK: http://localhost:8080/api/pagos/confirmaciones
+      PORTAL_ANEXOS_DIR: /datos/anexos
+    ports:
+      - "${PORTAL_PUERTO:-8080}:8080"
+    volumes:
+      - anexos:/datos/anexos
+
+volumes:
+  datos-db:
+  anexos:

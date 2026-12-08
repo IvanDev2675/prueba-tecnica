@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  actor C as Ciudadano
+  participant S as SPA React
+  participant A as API Spring Boot
+  participant R as Reglas del trámite
+  participant B as PostgreSQL
+  participant F as Anexos
+  C->>S: Selecciona su predio, diligencia y adjunta soportes
+  S->>A: POST /api/solicitudes (sesión, CSRF, clave de idempotencia)
+  A->>R: Valida anexos por contenido, predio propio y autorización
+  alt Datos inválidos
+    R-->>A: Errores por campo
+    A-->>S: 400 sin crear nada
+  else Datos válidos
+    A->>B: Una transacción: solicitud RADICADA, anexos, actuación y liquidación
+    A->>F: Guarda archivos (se borran si la transacción falla)
+    B-->>A: Confirmación de la transacción
+    A-->>S: 201 con radicado MOS-AAAA-NNNNNN
+  end
+  S-->>C: Muestra el radicado y el estado

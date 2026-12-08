@@ -1,0 +1,37 @@
+%%{init: {"flowchart": {"curve": "linear", "nodeSpacing": 40, "rankSpacing": 70}}}%%
+flowchart LR
+  subgraph U[Usuarios]
+    direction TB
+    C@{ icon: "mdi:account", form: "square", label: "Ciudadano<br/>navegador o celular", pos: "b", h: 48 }
+    F@{ icon: "mdi:account-tie", form: "square", label: "Funcionario<br/>de la Alcaldía", pos: "b", h: 48 }
+  end
+
+  subgraph P[Portal de trámites · un solo contenedor]
+    direction LR
+    S@{ icon: "logos:react", form: "square", label: "SPA React<br/>ciudadano · funcionario", pos: "b", h: 48 }
+    A@{ icon: "logos:spring-icon", form: "square", label: "API Spring Boot<br/>seguridad · reglas · actuaciones", pos: "b", h: 48 }
+    S --> A
+  end
+
+  subgraph D[Datos]
+    direction TB
+    PG@{ icon: "logos:postgresql", form: "square", label: "PostgreSQL 17<br/>solicitudes · actuaciones · pagos", pos: "b", h: 48 }
+    AN@{ icon: "mdi:folder-lock", form: "square", label: "Anexos privados<br/>volumen · Blob Storage", pos: "b", h: 48 }
+  end
+
+  subgraph E[Sistemas externos · simulados en el prototipo]
+    direction TB
+    PS@{ icon: "mdi:credit-card-outline", form: "square", label: "Pasarela de pagos<br/>webhook firmado HMAC", pos: "b", h: 48 }
+    EX@{ icon: "mdi:archive", form: "square", label: "Expediente<br/>gestión documental", pos: "b", h: 48 }
+    ID@{ icon: "mdi:account-key", form: "square", label: "Identidad digital", pos: "b", h: 48 }
+    CA@{ icon: "mdi:map-marker-radius", form: "square", label: "Catastro", pos: "b", h: 48 }
+  end
+
+  C --> S
+  F --> S
+  A --> PG
+  A --> AN
+  A <--> PS
+  A -.-> EX
+  A -.- ID
+  A -.- CA

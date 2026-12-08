@@ -1,0 +1,37 @@
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart LR
+  subgraph ON[Centro de datos Sysman]
+    direction TB
+    O@{ icon: "logos:oracle", form: "square", label: "Oracle producción<br/>usuario solo lectura", pos: "b", h: 48 }
+    U@{ icon: "mdi:account-group", form: "square", label: "Equipo<br/>vía VPN", pos: "b", h: 48 }
+  end
+
+  subgraph AZ[Azure · suscripción Sysman · East US 2]
+    direction LR
+    subgraph VN[Red virtual privada]
+      direction TB
+      VM@{ icon: "mdi:server", form: "square", label: "VM Linux D4s v5<br/>Docker Compose:<br/>Orquestador · LiteLLM · Langfuse", pos: "b", h: 48 }
+      PG@{ icon: "logos:postgresql", form: "square", label: "PostgreSQL Flexible Server<br/>desarrollo y pruebas", pos: "b", h: 48 }
+    end
+    F@{ icon: "logos:microsoft-azure", form: "square", label: "Microsoft Foundry<br/>Claude Haiku · Sonnet · Opus 5.5<br/>Hosted on Azure · Private Link", pos: "b", h: 48 }
+    CM@{ icon: "mdi:cash-check", form: "square", label: "Cost Management<br/>presupuesto y alertas", pos: "b", h: 48 }
+  end
+
+  subgraph DV[Azure DevOps]
+    direction TB
+    R@{ icon: "logos:git-icon", form: "square", label: "Repos: legacy-snapshot,<br/>specs, código", pos: "b", h: 48 }
+    P@{ icon: "mdi:pipe", form: "square", label: "Pipelines: pruebas con<br/>Testcontainers", pos: "b", h: 48 }
+  end
+
+  subgraph AN[Opcional]
+    B@{ icon: "logos:claude-icon", form: "square", label: "API de Anthropic<br/>Batch API −50 %<br/>solo análisis masivo", pos: "b", h: 48 }
+  end
+
+  O -- VPN sitio a sitio --> VM
+  U -- VPN --> VM
+  VM -- Private Link --> F
+  VM -. HTTPS, opción híbrida .-> B
+  F --> CM
+  VM --> PG
+  VM --> R
+  R --> P

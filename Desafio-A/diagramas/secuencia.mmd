@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  participant OR as Orquestador
+  participant AJ as Agente Java
+  participant AP as Agente PL/SQL
+  participant AC as Agente Consolidador
+  participant AG as Agente Generador
+  participant EQ as Líder + Dev Sr
+
+  Note over OR,EQ: Toda llamada a un modelo pasa por LiteLLM y queda registrada en Langfuse
+  OR->>AJ: Analiza el servicio Java del proceso
+  AJ-->>OR: Ficha Java
+  loop Se repite por cada paquete
+    OR->>AP: Analiza el paquete con la ficha Java
+    AP-->>OR: Ficha PL/SQL
+  end
+  OR->>AC: Une todas las fichas del proceso
+  AC-->>OR: Proceso completo y orden de las HT
+  OR->>AG: Genera los documentos
+  AG-->>OR: HT, Spec Kit y VALIDACIONES.md
+  OR->>EQ: Entrega para revisión
+  EQ-->>OR: Aprobado o ajustes

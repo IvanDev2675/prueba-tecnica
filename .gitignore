@@ -1,0 +1,34 @@
+# Configuración local del editor y del sistema operativo
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Credenciales y variables de entorno
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Compilados de Java
+target/
+*.class
+
+# Dependencias y compilados del frontend
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Datos y registros de ejecución local
+*.log
+Desafio-B/backend/data/
+
+# Documentos de trabajo locales
+/*.docx
+/*.pdf

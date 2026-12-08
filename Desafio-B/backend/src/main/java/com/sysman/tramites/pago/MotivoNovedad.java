@@ -1,0 +1,7 @@
+package com.sysman.tramites.pago;
+
+public enum MotivoNovedad {
+
+	REFERENCIA_INEXISTENTE, VALOR_DISTINTO, TRANSACCION_CON_DATOS_DISTINTOS, PAGO_ADICIONAL, SOLICITUD_RECHAZADA
+
+}

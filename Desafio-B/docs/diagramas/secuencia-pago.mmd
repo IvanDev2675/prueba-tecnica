@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor C as Ciudadano
+  participant P as Pasarela simulada
+  participant W as Webhook del portal
+  participant R as Procesador de confirmaciones
+  participant B as PostgreSQL
+  C->>P: Paga la referencia PAG-AAAA-NNNNNN
+  P->>W: POST confirmación con firma HMAC
+  W->>W: Verifica la firma (401 si no es válida)
+  W->>R: Procesar confirmación
+  R->>B: Candado por transacción y por liquidación
+  alt Primera recepción y datos correctos
+    R->>B: Liquidación PAGADA, actuación PAGO_CONFIRMADO, registro APLICADA
+    R-->>P: 200 APLICADA
+  else Reenvío idéntico
+    R->>B: Registro DUPLICADA, sin nuevo pago
+    R-->>P: 200 APLICADA con duplicada = true
+  else Datos inconsistentes
+    R->>B: Registro NOVEDAD con su motivo
+    R-->>P: 200 NOVEDAD
+  end
+  Note over R,B: En producción, una conciliación diaria compara el reporte de la pasarela con estos registros

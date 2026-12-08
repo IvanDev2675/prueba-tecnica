@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primario-50: #eef4fc;
+  --color-primario-100: #d9e6f8;
+  --color-primario-200: #b6cff1;
+  --color-primario-300: #86afe6;
+  --color-primario-400: #4f86d6;
+  --color-primario-500: #2a66c2;
+  --color-primario-600: #1d50a3;
+  --color-primario-700: #1a4285;
+  --color-primario-800: #18376c;
+  --color-primario-900: #152d57;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-800 antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primario-400);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .tarjeta {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  .boton {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .boton-primario {
+    @apply bg-primario-700 text-white shadow-sm hover:bg-primario-800 disabled:hover:bg-primario-700;
+  }
+
+  .boton-secundario {
+    @apply border border-slate-300 bg-white text-slate-800 shadow-sm hover:bg-slate-50;
+  }
+
+  .boton-exito {
+    @apply bg-green-700 text-white shadow-sm hover:bg-green-800 disabled:hover:bg-green-700;
+  }
+
+  .boton-peligro {
+    @apply bg-red-700 text-white shadow-sm hover:bg-red-800 disabled:hover:bg-red-700;
+  }
+
+  .entrada {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-primario-500 aria-invalid:border-red-500 aria-invalid:bg-red-50/40;
+  }
+
+  .enlace {
+    @apply font-medium text-primario-700 underline-offset-2 hover:underline;
+  }
+}
